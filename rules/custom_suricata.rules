@@ -22,3 +22,6 @@ drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS PAN-OS Gl
 
 # 7. Block CVE-2023-22515 Atlassian Confluence Broken Access Control Setup Probe
 drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS Atlassian Confluence Setup Overwrite Attempt (CVE-2023-22515)"; flow:established,to_server; content:"/server-info.action"; http_uri; content:"bootstrapStatusProvider.applicationConfig.setupComplete=false"; nocase; classtype:web-application-attack; reference:cve,2023-22515; sid:2000007; rev:1;)
+
+# 8. Block CVE-2024-4577 PHP CGI Argument Injection Probe
+drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS PHP CGI Argument Injection Probe (CVE-2024-4577)"; flow:established,to_server; content:"%AD"; content:"%5D"; http_uri; classtype:web-application-attack; reference:cve,2024-4577; sid:2000008; rev:1;)
