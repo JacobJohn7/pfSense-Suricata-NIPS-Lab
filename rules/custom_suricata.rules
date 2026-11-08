@@ -24,4 +24,10 @@ drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS PAN-OS Gl
 drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS Atlassian Confluence Setup Overwrite Attempt (CVE-2023-22515)"; flow:established,to_server; content:"/server-info.action"; http_uri; content:"bootstrapStatusProvider.applicationConfig.setupComplete=false"; nocase; classtype:web-application-attack; reference:cve,2023-22515; sid:2000007; rev:1;)
 
 # 8. Block CVE-2024-4577 PHP CGI Argument Injection Probe
-drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS PHP CGI Argument Injection Probe (CVE-2024-4577)"; flow:established,to_server; content:"%AD"; content:"%5D"; http_uri; classtype:web-application-attack; reference:cve,2024-4577; sid:2000008; rev:1;)drop http $EXTERNAL_NET any -> $HOME_NET any (msg:"ET WEB_SPECIFIC_APPS Directory Traversal Attempt /etc/passwd"; flow:established,to_server; content:"/etc/passwd"; http_uri; nocase; classtype:attempted-admin; sid:1000004; rev:1;)
+drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS PHP CGI Argument Injection Probe (CVE-2024-4577)"; flow:established,to_server; content:"%AD"; content:"%5D"; http_uri; classtype:web-application-attack; reference:cve,2024-4577; sid:2000008; rev:1;)
+
+# 9. Block Directory Traversal Attempt /etc/passwd
+drop http $EXTERNAL_NET any -> $HOME_NET any (msg:"ET WEB_SPECIFIC_APPS Directory Traversal Attempt /etc/passwd"; flow:established,to_server; content:"/etc/passwd"; http_uri; nocase; classtype:attempted-admin; sid:1000004; rev:1;)
+
+# 10. Block CVE-2024-38112 Windows Kernel Privilege Escalation probe
+drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"PFSENSE-IPS Windows Kernel PrivEsc Probe (CVE-2024-38112)"; flow:established,to_server; content:"|00 00|"; offset:0; depth:8; classtype:attempted-admin; reference:cve,2024-38112; sid:2000009; rev:1;)
