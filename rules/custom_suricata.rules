@@ -31,3 +31,6 @@ drop http $EXTERNAL_NET any -> $HOME_NET any (msg:"ET WEB_SPECIFIC_APPS Director
 
 # 10. Block CVE-2024-38112 Windows Kernel Privilege Escalation probe
 drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"PFSENSE-IPS Windows Kernel PrivEsc Probe (CVE-2024-38112)"; flow:established,to_server; content:"|00 00|"; offset:0; depth:8; classtype:attempted-admin; reference:cve,2024-38112; sid:2000009; rev:1;)
+
+# 11. Block CVE-2025-0282 Ivanti Connect Secure Stack Buffer Overflow RCE probe
+drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS Ivanti Connect Secure Stack Overflow RCE Probe (CVE-2025-0282)"; flow:established,to_server; content:"/dana-na/"; http_uri; content:"sess_="; nocase; classtype:web-application-attack; reference:cve,2025-0282; sid:2000010; rev:1;)

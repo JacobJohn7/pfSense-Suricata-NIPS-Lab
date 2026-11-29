@@ -84,6 +84,9 @@ drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS Apache Lo
 
 # 6. Drop PAN-OS GlobalProtect Command Injection Probe (CVE-2024-3400)
 drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS PAN-OS GlobalProtect SESSID Arbitrary File Creation Probe (CVE-2024-3400)"; flow:established,to_server; content:"/ssl-vpn/hipreport.esp"; http_uri; content:"Cookie|3a|"; nocase; content:"SESSID=../../"; classtype:web-application-attack; reference:cve,2024-3400; sid:2000006; rev:1;)
+
+# 7. Drop Ivanti Connect Secure Stack Overflow RCE Probe (CVE-2025-0282)
+drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS Ivanti Connect Secure Stack Overflow RCE Probe (CVE-2025-0282)"; flow:established,to_server; content:"/dana-na/"; http_uri; content:"sess_="; nocase; classtype:web-application-attack; reference:cve,2025-0282; sid:2000010; rev:1;)
 ```
 
 ---
