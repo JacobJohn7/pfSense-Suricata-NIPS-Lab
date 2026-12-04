@@ -34,3 +34,6 @@ drop tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"PFSENSE-IPS Windows Kernel Pri
 
 # 11. Block CVE-2025-0282 Ivanti Connect Secure Stack Buffer Overflow RCE probe
 drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS Ivanti Connect Secure Stack Overflow RCE Probe (CVE-2025-0282)"; flow:established,to_server; content:"/dana-na/"; http_uri; content:"sess_="; nocase; classtype:web-application-attack; reference:cve,2025-0282; sid:2000010; rev:1;)
+
+# 12. Block CVE-2025-0411 7-Zip Mark-of-the-Web Bypass archive pull (CVE-2025-0411, actively exploited in SmokeLoader phishing against Ukrainian targets)
+drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS 7-Zip Mark-of-the-Web Bypass Archive Download (CVE-2025-0411)"; flow:established,to_server; content:".7z"; http_uri; nocase; fast_pattern; content:"|0d 0a|"; http_header; classtype:web-application-attack; reference:cve,2025-0411; sid:2000011; rev:1;)

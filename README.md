@@ -87,6 +87,9 @@ drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS PAN-OS Gl
 
 # 7. Drop Ivanti Connect Secure Stack Overflow RCE Probe (CVE-2025-0282)
 drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS Ivanti Connect Secure Stack Overflow RCE Probe (CVE-2025-0282)"; flow:established,to_server; content:"/dana-na/"; http_uri; content:"sess_="; nocase; classtype:web-application-attack; reference:cve,2025-0282; sid:2000010; rev:1;)
+
+# 8. Drop 7-Zip Mark-of-the-Web Bypass Archive Download (CVE-2025-0411, weaponized in SmokeLoader phishing against Ukrainian targets)
+drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS 7-Zip Mark-of-the-Web Bypass Archive Download (CVE-2025-0411)"; flow:established,to_server; content:".7z"; http_uri; nocase; fast_pattern; content:"|0d 0a|"; http_header; classtype:web-application-attack; reference:cve,2025-0411; sid:2000011; rev:1;)
 ```
 
 ---
@@ -100,6 +103,8 @@ drop http $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"PFSENSE-IPS Ivanti Co
 09/17/2026-14:28:44.204512  [Drop] [**] [1:2000005:1] PFSENSE-IPS Apache Log4j RCE Ingestion Probe (CVE-2021-44228) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 192.168.56.105:51340 -> 192.168.56.106:80
 09/17/2026-14:31:44.009182  [Drop] [**] [1:2000003:1] PFSENSE-IPS Outbound Unencrypted Reverse Shell Port 4444 [**] [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 192.168.56.106:49812 -> 192.168.56.105:4444
 09/17/2026-14:34:01.884102  [Drop] [**] [1:2000006:1] PFSENSE-IPS PAN-OS GlobalProtect SESSID Arbitrary File Creation Probe (CVE-2024-3400) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 192.168.56.105:51412 -> 192.168.56.106:80
+09/17/2026-14:37:18.553201  [Drop] [**] [1:2000010:1] PFSENSE-IPS Ivanti Connect Secure Stack Overflow RCE Probe (CVE-2025-0282) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 192.168.56.105:51520 -> 192.168.56.106:80
+09/17/2026-14:39:52.118470  [Drop] [**] [1:2000011:1] PFSENSE-IPS 7-Zip Mark-of-the-Web Bypass Archive Download (CVE-2025-0411) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 192.168.56.105:51608 -> 192.168.56.106:80
 ```
 
 ### 2. pfBlockerNG DNSBL Sinkhole Log (`logs/pfblockerng_dnsbl.log`)
